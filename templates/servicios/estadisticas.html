@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Estadísticas{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Estadísticas</h1><p>Cómo se mueve el negocio: servicios, ventas y personal.</p></div>
+  <div class="actions"><a class="btn btn-secondary" href="{% url 'finanzas' %}">Ver finanzas</a></div></div>
+<section class="grid grid-2 graficos" aria-label="Gráficos">{% for g in graficos %}{% include "servicios/_grafico.html" %}{% endfor %}</section>
+{% endblock %}

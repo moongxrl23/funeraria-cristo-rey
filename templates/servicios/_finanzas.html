@@ -1,0 +1,12 @@
+{% load cristorey_tags %}
+<section class="stack" style="gap:8px" aria-labelledby="h-fin">
+  <div class="page-head" style="margin-bottom:0"><div><h2 id="h-fin">Resumen financiero · {{ fin.mes_nombre }}</h2>
+    <p class="muted">Solo lo ve el administrador. Montos en pesos chilenos con IVA incluido.</p></div>
+    <div class="actions"><a class="btn btn-sm btn-secondary" href="{% url 'finanzas' %}">Ver detalle</a><a class="btn btn-sm btn-secondary" href="{% url 'estadisticas' %}">Estadísticas</a></div></div>
+  <ul class="stats fin-stats">
+    {% for t in fin.tarjetas %}
+    <li class="stat"><span>{{ t.titulo }}</span><b>{{ t.valor }}</b>
+      <small class="muted">{{ t.nota }}{% if t.variacion is not None %} · <strong>{% if t.variacion >= 0 %}▲ +{{ t.variacion }}{% else %}▼ {{ t.variacion }}{% endif %} % vs. mes anterior</strong>{% endif %}</small></li>
+    {% endfor %}
+  </ul>
+</section>

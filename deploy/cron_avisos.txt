@@ -1,0 +1,6 @@
+# Aviso diario por correo a las familias con documentos pendientes, a las 08:00
+# (instalar con: crontab -e). Ajusta la ruta si clonaste el proyecto en otro lugar.
+0 8 * * * cd $HOME/cristorey && set -a && . ./.env && set +a && ./venv/bin/python manage.py avisar_documentos >> $HOME/avisos.log 2>&1
+
+# Respaldo diario de la base de datos y las fotos, a las 02:30 (conserva 14 días en ~/respaldos)
+30 2 * * * bash $HOME/cristorey/deploy/respaldo.sh >> $HOME/respaldos/respaldo.log 2>&1

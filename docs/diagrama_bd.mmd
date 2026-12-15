@@ -1,0 +1,113 @@
+erDiagram
+    USER ||--o| PERFIL : "tiene"
+    USER ||--o{ AUSENCIA : "solicita"
+    USER ||--o{ SOLICITUD : "es responsable"
+    USER ||--o{ TRASLADO : "conduce"
+    USER ||--o{ ACTIVIDAD : "registra"
+    SALA ||--o{ SOLICITUD : "velatorio"
+    ARTICULO ||--o{ SOLICITUD : "feretro elegido"
+    SOLICITUD ||--o{ APORTE : "se asocia (opcional)"
+    USER ||--o{ APORTE : "registra"
+    SOLICITUD ||--|{ DOCUMENTO : "exige"
+    SOLICITUD ||--o{ TRASLADO : "programa"
+    SOLICITUD ||--o{ PEDIDO : "necesita"
+    SOLICITUD ||--o{ VENTA : "factura"
+    SOLICITUD ||--o{ ABONO : "recibe"
+    VEHICULO ||--o{ TRASLADO : "usa"
+    PEDIDO ||--|{ PEDIDO_ITEM : "contiene"
+    ARTICULO ||--o{ PEDIDO_ITEM : "se pide"
+    ARTICULO ||--o{ MOVIMIENTO : "entra o sale"
+    ARTICULO ||--o{ ARTICULO_FOTO : "galeria"
+    VENTA ||--|{ VENTA_ITEM : "detalle"
+    ARTICULO ||--o{ VENTA_ITEM : "se vende"
+    TARIFA ||--o{ SOLICITUD : "precio del servicio (tipo_servicio)"
+    SOLICITUD {
+        int id PK
+        string codigo "CR-0001"
+        string fallecido
+        string contacto_nombre
+        string contacto_telefono
+        string tipo_servicio
+        datetime ceremonia_inicio
+        int etapa "0 a 5"
+        datetime velatorio_inicio
+        datetime velatorio_fin
+    }
+    ARTICULO {
+        int id PK
+        string nombre
+        string categoria "feretros, urnas..."
+        string gama "basico, clasico, premium"
+        int precio "CLP con IVA"
+        int stock
+        int stock_minimo
+        int alto_cm
+        int ancho_cm
+        int largo_cm
+        string material
+        image imagen
+        bool publicado
+    }
+    APORTE {
+        int id PK
+        date fecha
+        string tipo "deporte, institucion, familia, otro"
+        string beneficiario
+        int monto
+        bool en_especie
+        string motivo
+        int solicitud_id FK "opcional"
+    }
+    ABONO {
+        int id PK
+        int monto
+        string medio "efectivo, transferencia, debito, credito, webpay"
+        string estado "pendiente, confirmado, rechazado, anulado"
+        string orden_compra
+        string token
+        string codigo_autorizacion
+    }
+    VENTA {
+        int id PK
+        string numero "B-000001 / F-000002"
+        string tipo_documento "boleta o factura"
+        string cliente_nombre
+        string cliente_rut
+        int neto
+        int iva
+        int total
+        bool anulada
+    }
+    VENTA_ITEM {
+        int id PK
+        string descripcion
+        int cantidad
+        int precio_unitario
+    }
+    TARIFA {
+        int id PK
+        string tipo_servicio UK
+        int precio
+        int duracion_horas
+        bool activo
+    }
+    AUSENCIA {
+        int id PK
+        string tipo "permiso, vacaciones, licencia"
+        date desde
+        date hasta
+        string estado "pendiente, aprobada, rechazada"
+    }
+    TRASLADO {
+        int id PK
+        datetime inicio
+        string estado
+        string origen
+        string destino
+    }
+    PERFIL {
+        int id PK
+        string rut
+        string telefono
+        string cargo
+    }

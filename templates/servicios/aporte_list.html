@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load cristorey_tags %}
+{% block title %}Aportes voluntarios{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Aportes voluntarios</h1><p>Donaciones y aportes que la funeraria entrega por voluntad propia: clubes y equipos deportivos, instituciones, comunidades y ayuda a familias. Es un registro informativo: no modifica ventas, abonos ni saldos.</p></div>
+  <div class="actions"><a class="btn" href="{% url 'aporte_create' %}">Registrar aporte</a><a class="btn btn-secondary" href="{% url 'finanzas' %}">Volver a finanzas</a></div></div>
+<ul class="stats">
+  <li class="stat"><span>Aportes de {{ anio }}</span><b>{{ total_anio|clp }}</b><small class="muted">{{ n_anio }} aporte{{ n_anio|pluralize }}</small></li>
+  <li class="stat"><span>Total histórico</span><b>{{ total|clp }}</b><small class="muted">{{ n }} aporte{{ n|pluralize }}</small></li>
+</ul>
+<div class="table-wrap" role="region" aria-label="Aportes voluntarios" tabindex="0"><table>
+  <caption class="sr-only">Aportes voluntarios de la funeraria</caption>
+  <thead><tr><th scope="col">Fecha</th><th scope="col">Tipo</th><th scope="col">Beneficiario</th><th scope="col">Solicitud</th><th scope="col" class="num">Monto</th><th scope="col">Registrado por</th><th scope="col">Acciones</th></tr></thead>
+  <tbody>
+  {% for a in aportes %}
+    <tr><td>{{ a.fecha|date:"j M Y" }}</td><td>{{ a.get_tipo_display }}{% if a.en_especie %}<small>En especie</small>{% endif %}</td><td><strong>{{ a.beneficiario }}</strong>{% if a.motivo %}<small>{{ a.motivo }}</small>{% endif %}</td>
+      <td>{% if a.solicitud %}<a href="{% url 'solicitud_detail' a.solicitud_id %}">{{ a.solicitud.codigo }}</a>{% else %}—{% endif %}</td>
+      <td class="num">{{ a.monto|clp }}</td><td>{{ a.registrado_por.get_full_name|default:a.registrado_por.username|default:"—" }}</td>
+      <td><div class="actions"><a class="btn btn-sm btn-secondary" href="{% url 'aporte_edit' a.pk %}">Editar</a>
+        <form method="post" action="{% url 'aporte_delete' a.pk %}" class="inline" data-confirmar="¿Eliminar el aporte a «{{ a.beneficiario }}»? No se puede deshacer.">{% csrf_token %}<button class="btn btn-sm btn-secondary" type="submit">Eliminar</button></form></div></td></tr>
+  {% empty %}<tr><td colspan="7" class="empty">Todavía no se registran aportes. Usa «Registrar aporte».</td></tr>{% endfor %}
+  </tbody></table></div>
+{% endblock %}

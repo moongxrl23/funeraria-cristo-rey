@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load cristorey_tags %}
+{% block title %}Finanzas{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Finanzas</h1><p>Resumen administrativo de ventas, cobros y saldos pendientes.</p></div>
+  <div class="actions"><a class="btn btn-secondary" href="{% url 'aporte_list' %}">Aportes voluntarios</a><a class="btn btn-secondary" href="{% url 'estadisticas' %}">Ver estadísticas</a></div></div>
+<div class="stack">
+  <section class="card" aria-labelledby="fx"><h2 id="fx">Exportar a Excel</h2>
+    <p class="muted">Descarga un libro con el resumen, las ventas, los abonos, los aportes voluntarios, las solicitudes por cobrar y las ventas por mes. Las fechas filtran las hojas Ventas, Abonos y Aportes; sin fechas se descarga todo.</p>
+    <form method="get" action="{% url 'finanzas_export' %}" class="filters" data-no-ajax>
+      <div class="field"><label for="fx-desde">Desde</label><input id="fx-desde" type="date" name="desde"></div>
+      <div class="field"><label for="fx-hasta">Hasta</label><input id="fx-hasta" type="date" name="hasta"></div>
+      <div class="actions filters-actions"><button class="btn" type="submit">Descargar Excel de finanzas</button></div>
+    </form></section>
+  {% include "servicios/_finanzas.html" %}
+  <section class="grid grid-2" aria-label="Impuestos del mes">
+    <div class="card"><h3>IVA del mes</h3>
+      <dl class="data"><dt>Neto</dt><dd>{{ fin.neto_mes|clp }}</dd><dt>IVA (19 %)</dt><dd>{{ fin.iva_mes|clp }}</dd>
+        <dt>Boletas</dt><dd>{{ fin.boletas_mes }}</dd><dt>Facturas</dt><dd>{{ fin.facturas_mes }}</dd></dl>
+      <p class="muted" style="margin:8px 0 0">Referencia interna; el IVA oficial se declara con los documentos electrónicos del SII.</p></div>
+    <div class="card"><h3>Cómo se calcula</h3>
+      <ul class="plain"><li><b>Ventas:</b> boletas y facturas vigentes; al emitirlas se asume cobrado el total.</li>
+        <li><b>Anticipos por documentar:</b> abonos confirmados de solicitudes que aún no tienen boleta o factura.</li>
+        <li><b>Por cobrar:</b> total de referencia de las solicitudes activas menos lo abonado o facturado.</li>
+        <li><b>Aportes voluntarios:</b> donaciones y ayudas que la funeraria entrega por voluntad propia (clubes deportivos, instituciones, familias). Es informativo: no resta ventas ni cambia saldos.</li></ul></div>
+  </section>
+  <section class="grid grid-2 graficos" aria-label="Gráficos">{% for g in graficos %}{% include "servicios/_grafico.html" %}{% endfor %}</section>
+  <section class="grid grid-2">
+    <div class="stack" style="gap:8px"><h2>Solicitudes con mayor saldo por cobrar</h2>
+      <div class="table-wrap" role="region" aria-label="Saldos por cobrar" tabindex="0"><table>
+        <caption class="sr-only">Saldos por cobrar</caption>
+        <thead><tr><th scope="col">Solicitud</th><th scope="col" class="num">Total</th><th scope="col" class="num">Abonado</th><th scope="col" class="num">Saldo</th></tr></thead>
+        <tbody>{% for s in fin.pendientes_cobro %}<tr><td><a href="{% url 'solicitud_detail' s.pk %}"><strong>{{ s.codigo }}</strong></a><small>{{ s.fallecido }}</small></td>
+          <td class="num">{{ s.total_referencial|clp }}</td><td class="num">{{ s.abonado|clp }}</td><td class="num"><strong>{{ s.saldo|clp }}</strong></td></tr>
+        {% empty %}<tr><td colspan="4" class="empty">No hay saldos pendientes.</td></tr>{% endfor %}</tbody></table></div></div>
+    <div class="stack" style="gap:8px"><h2>Últimos abonos recibidos</h2>
+      <div class="table-wrap" role="region" aria-label="Últimos abonos" tabindex="0"><table>
+        <caption class="sr-only">Últimos abonos confirmados</caption>
+        <thead><tr><th scope="col">Fecha</th><th scope="col">Solicitud</th><th scope="col">Medio</th><th scope="col" class="num">Monto</th></tr></thead>
+        <tbody>{% for a in fin.ultimos_abonos %}<tr><td>{{ a.creado|date:"j M · H:i" }}</td><td><a href="{% url 'solicitud_detail' a.solicitud_id %}">{{ a.solicitud.codigo }}</a></td>
+          <td>{{ a.get_medio_display }}</td><td class="num">{{ a.monto|clp }}</td></tr>
+        {% empty %}<tr><td colspan="4" class="empty">Todavía no hay abonos.</td></tr>{% endfor %}</tbody></table></div></div>
+  </section>
+  <section class="stack" style="gap:8px"><div class="page-head" style="margin-bottom:0"><div><h2>Aportes voluntarios de la funeraria</h2></div>
+    <div class="actions"><a class="btn btn-sm" href="{% url 'aporte_create' %}">Registrar aporte</a><a class="btn btn-sm btn-secondary" href="{% url 'aporte_list' %}">Ver todos</a></div></div>
+    <div class="table-wrap" role="region" aria-label="Últimos aportes voluntarios" tabindex="0"><table>
+      <caption class="sr-only">Últimos aportes voluntarios de la funeraria</caption>
+      <thead><tr><th scope="col">Fecha</th><th scope="col">Tipo</th><th scope="col">Beneficiario</th><th scope="col" class="num">Monto</th></tr></thead>
+      <tbody>{% for a in fin.ultimos_aportes %}<tr><td>{{ a.fecha|date:"j M Y" }}</td><td>{{ a.get_tipo_display }}{% if a.en_especie %}<small>En especie</small>{% endif %}</td><td>{{ a.beneficiario }}{% if a.motivo %}<small>{{ a.motivo }}</small>{% endif %}</td><td class="num">{{ a.monto|clp }}</td></tr>
+      {% empty %}<tr><td colspan="4" class="empty">Todavía no se registran aportes voluntarios.</td></tr>{% endfor %}</tbody></table></div></section>
+  <section class="stack" style="gap:8px"><h2>Últimas ventas</h2>
+    <div class="table-wrap" role="region" aria-label="Últimas ventas" tabindex="0"><table>
+      <caption class="sr-only">Últimas boletas y facturas</caption>
+      <thead><tr><th scope="col">Documento</th><th scope="col">Fecha</th><th scope="col">Cliente</th><th scope="col">Emitida por</th><th scope="col" class="num">Total</th></tr></thead>
+      <tbody>{% for v in fin.ultimas_ventas %}<tr><td><a href="{% url 'venta_detail' v.pk %}"><strong>{{ v.get_tipo_documento_display }} {{ v.numero }}</strong></a></td>
+        <td>{{ v.creada|date:"j M Y" }}</td><td>{{ v.cliente_nombre }}</td><td>{{ v.creada_por.get_full_name|default:v.creada_por.username|default:"—" }}</td><td class="num">{{ v.total|clp }}</td></tr>
+      {% empty %}<tr><td colspan="5" class="empty">Todavía no hay ventas.</td></tr>{% endfor %}</tbody></table></div></section>
+</div>
+{% endblock %}

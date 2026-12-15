@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load cristorey_tags %}
+{% block title %}Administrar salas{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Administrar salas</h1><p>Crea salas, cambia su capacidad y decide cuáles se pueden reservar. Una sala con historial no se elimina: se desactiva.</p></div>
+  <div class="actions"><a class="btn" href="{% url 'sala_create' %}">Nueva sala</a><a class="btn btn-secondary" href="{% url 'sala_agenda' %}">Ver agenda</a></div></div>
+<div class="table-wrap" role="region" aria-label="Salas de velatorio" tabindex="0"><table>
+  <caption class="sr-only">Salas de velatorio</caption>
+  <thead><tr><th scope="col">Sala</th><th scope="col" class="num">Capacidad</th><th scope="col">Estado</th><th scope="col" class="num">Velatorios vigentes</th><th scope="col" class="num">Usos históricos</th><th scope="col">Acciones</th></tr></thead>
+  <tbody>
+  {% for s in salas %}
+    <tr><td><strong>{{ s.nombre }}</strong></td><td class="num">{{ s.capacidad }} personas</td>
+      <td>{% if s.activa %}{% insignia 'activo' %}{% else %}{% insignia 'inactivo' %}{% endif %}</td>
+      <td class="num">{{ s.vigentes }}</td><td class="num">{{ s.usos }}</td>
+      <td><div class="actions">
+        <a class="btn btn-sm btn-secondary" href="{% url 'sala_edit' s.pk %}">Editar</a>
+        <form method="post" action="{% url 'sala_estado' s.pk %}" class="inline">{% csrf_token %}<button class="btn btn-sm btn-secondary" type="submit">{% if s.activa %}Desactivar{% else %}Activar{% endif %}</button></form>
+        {% if not s.usos %}<form method="post" action="{% url 'sala_delete' s.pk %}" class="inline" data-confirmar="¿Eliminar la sala «{{ s.nombre }}»? No se puede deshacer.">{% csrf_token %}<button class="btn btn-sm btn-secondary" type="submit">Eliminar</button></form>{% endif %}
+      </div></td></tr>
+  {% empty %}<tr><td colspan="6" class="empty">Todavía no hay salas. Crea la primera con «Nueva sala».</td></tr>{% endfor %}
+  </tbody></table></div>
+{% endblock %}

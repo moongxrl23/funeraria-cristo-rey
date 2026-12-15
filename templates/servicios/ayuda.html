@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Ayuda y manual{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Ayuda y manual</h1><p>Qué hace cada pantalla que ves con tu rol y cómo usarla.</p></div></div>
+<div class="stack">
+  {% for v in secciones %}
+  <section class="card" aria-labelledby="v-{{ forloop.counter }}">
+    <h2 id="v-{{ forloop.counter }}"><a href="{{ v.url }}">{{ v.titulo }}</a></h2>
+    <p>{{ v.para_que }}</p>
+    <ul class="plain">{% for p in v.pasos %}<li>{{ p }}</li>{% endfor %}</ul>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

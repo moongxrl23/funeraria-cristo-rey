@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6fbf8"/><stop offset="1" stop-color="#d3eddf"/></linearGradient>
+  </defs>
+  <rect width="1200" height="420" fill="url(#c)"/>
+  <circle cx="980" cy="90" r="60" fill="#fff" opacity=".55"/>
+  <path d="M0 300 C180 250 340 330 540 290 C760 245 930 320 1200 270 L1200 420 L0 420Z" fill="#a8dcc1" opacity=".55"/>
+  <path d="M0 350 C220 305 420 380 640 340 C860 300 1010 365 1200 330 L1200 420 L0 420Z" fill="#8fcfae" opacity=".5"/>
+  <g stroke="#2f8f68" stroke-width="3" stroke-linecap="round" fill="none" opacity=".55">
+    <path d="M110 420 C112 360 108 330 112 290"/><path d="M180 420 C178 370 184 340 180 305"/><path d="M1060 420 C1058 365 1064 335 1060 296"/><path d="M1130 420 C1132 372 1127 345 1131 312"/>
+  </g>
+  <g fill="#3f9f78" opacity=".6">
+    <ellipse cx="112" cy="296" rx="5" ry="13"/><ellipse cx="112" cy="318" rx="5" ry="12"/><ellipse cx="112" cy="340" rx="5" ry="11"/>
+    <ellipse cx="180" cy="312" rx="5" ry="13"/><ellipse cx="180" cy="334" rx="5" ry="12"/><ellipse cx="180" cy="356" rx="5" ry="11"/>
+    <ellipse cx="1060" cy="302" rx="5" ry="13"/><ellipse cx="1060" cy="324" rx="5" ry="12"/><ellipse cx="1060" cy="346" rx="5" ry="11"/>
+    <ellipse cx="1131" cy="318" rx="5" ry="13"/><ellipse cx="1131" cy="340" rx="5" ry="12"/><ellipse cx="1131" cy="362" rx="5" ry="11"/>
+  </g>
+</svg>
